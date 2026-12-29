@@ -4,6 +4,8 @@
 
 [Read the preprint](recovery-frontiers.pdf) · [LaTeX source](recovery-frontiers.tex)
 
+[Zenodo record](https://zenodo.org/records/25769864) · Version DOI (v1.0.0): [10.5281/zenodo.25769864](https://doi.org/10.5281/zenodo.25769864) · Concept DOI (all versions): [10.5281/zenodo.25769863](https://doi.org/10.5281/zenodo.25769863)
+
 ## Abstract
 
 We present six investigations on optimal sampling, singular rational chains, nested approximation and the preservation of decisions. For noisy arithmetic sampling, an explicit deletion rule attains the exact minimax error, and a directional analysis describes recovery when the channels disagree. We classify the singular locus of a depth-three family of rational difference chains. For nested rational approximation, we construct instances in which optimal orderings change repeatedly and determine the sharp worst nesting exponent when refits may use any nonnegative residues. Finally, we characterize the rational networks that preserve a classifier's decisions and determine an exact precision threshold on a specified grid.
@@ -78,8 +80,9 @@ Use [CITATION.cff](CITATION.cff) or [CITATION.bib](CITATION.bib):
   title = {{Optimal sampling, singular chains and recovery frontiers}},
   year = {2026},
   month = dec,
-  note = {Preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0},
-  url = {https://github.com/gabrielguimaraessani/recovery-frontiers/tree/v1.0.0}
+  note = {Preprint, version 1.0.0, 2026-12-29. License: CC-BY-4.0. Concept DOI (all versions): 10.5281/zenodo.25769863. Zenodo record: https://zenodo.org/records/25769864},
+  doi = {10.5281/zenodo.25769864},
+  url = {https://doi.org/10.5281/zenodo.25769864}
 }
 ```
 

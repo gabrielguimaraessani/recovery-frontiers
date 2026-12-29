@@ -65,5 +65,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Mathematical preprint, version 1.0.0, released on 2026-12-29. English version. License: CC-BY-4.0. ORCID 0000-0001-6289-2233. Generative AI assisted with mathematical derivations, exposition, code generation and checks."
+  "notes": "Mathematical preprint, version 1.0.0, released on 2026-12-29. English version. License: CC-BY-4.0. ORCID 0000-0001-6289-2233. Generative AI assisted with mathematical derivations, exposition, code generation and checks. Zenodo record: https://zenodo.org/records/25769864. Version DOI (v1.0.0): 10.5281/zenodo.25769864. Concept DOI (all versions): 10.5281/zenodo.25769863."
 }

@@ -11,6 +11,17 @@ date-released: 2026-12-29
 license: "CC-BY-4.0"
 repository-code: "https://github.com/gabrielguimaraessani/recovery-frontiers"
 url: "https://github.com/gabrielguimaraessani/recovery-frontiers"
+doi: "10.5281/zenodo.25769864"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25769864"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25769864"
+    description: "Zenodo record for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25769863"
+    description: "Concept DOI representing all versions on Zenodo"
 abstract: "We present six investigations on optimal sampling, singular rational chains, nested approximation and the preservation of decisions. For noisy arithmetic sampling, an explicit deletion rule attains the exact minimax error, and a directional analysis describes recovery when the channels disagree. We classify the singular locus of a depth-three family of rational difference chains. For nested rational approximation, we construct instances in which optimal orderings change repeatedly and determine the sharp worst nesting exponent when refits may use any nonnegative residues. Finally, we characterize the rational networks that preserve a classifier's decisions and determine an exact precision threshold on a specified grid."
 keywords:
   - "optimal sampling"
@@ -30,8 +41,9 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6289-2233"
   version: "1.0.0"
   license: "CC-BY-4.0"
-  url: "https://github.com/gabrielguimaraessani/recovery-frontiers/tree/v1.0.0"
-  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0."
+  url: "https://doi.org/10.5281/zenodo.25769864"
+  doi: "10.5281/zenodo.25769864"
+  notes: "Mathematics preprint, version 1.0.0, 2026-12-29. License CC-BY-4.0. Zenodo record: https://zenodo.org/records/25769864. Version DOI (v1.0.0): 10.5281/zenodo.25769864. Concept DOI (all versions): 10.5281/zenodo.25769863."
 references:
   - type: "unpublished"
     title: "A temporal central limit theorem for paired reciprocal Sudler products"
