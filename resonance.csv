@@ -1,0 +1,16 @@
+method,test,nu,result
+symbolic,generic resultant gcd,2,(8g+7)(26g^2-14g-33)^6
+symbolic,node gcd,2,1
+symbolic,discriminant sign,2,-1
+symbolic,discriminant sign,2,1
+symbolic,tuned gcd,3,1
+raw,direct regular,2,0 0 6 6 7 7 8 9 10 13
+raw,direct tangent,2,0 0 6 6 7 7 8 9 10 14
+raw,direct cubic,2,0 0 6 6 7 7 8 9 10 15
+raw,direct vertical,2,0 0 1 1 2 2 2 3 4 6
+raw,direct tuned,3,0 0 4 4 5 5 6 7 8 10
+raw,reciprocal regular,2,0 0 6 6 7 7 8 9 11 12
+raw,reciprocal tangent,2,0 0 6 6 7 7 8 9 12 12
+raw,reciprocal cubic,2,0 0 6 6 7 7 8 9 12 13
+raw,reciprocal vertical,2,0 0 1 1 2 2 2 3 4 6
+raw,reciprocal tuned,3,0 0 4 4 5 5 6 7 8 10

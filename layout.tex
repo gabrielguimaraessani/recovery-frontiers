@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,geometry,titlesec,needspace}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=23pt,footskip=27pt}
+\definecolor{ink}{HTML}{172E46}
+\definecolor{sea}{HTML}{006E66}
+\definecolor{rust}{HTML}{AD4826}
+\definecolor{fog}{HTML}{E8F4F1}
+\definecolor{rulecol}{HTML}{B8CED6}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdfauthor={Gabriel Magalhães Nunes Guimarães},pdftitle={Optimal sampling, singular chains and recovery frontiers},pdfsubject={Preprint. Version 1.0.0. 29 December 2026. CC-BY-4.0},pdfkeywords={optimal sampling, minimax interpolation, rational approximation, singular chains, decision boundaries, quantization},pdflang={en}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{sea}\runningtitle}
+\rhead{\sffamily\small Preprint \enspace / \enspace 29 December 2026}
+\lfoot{\sffamily\small G. M. N. Guimar\~aes}
+\cfoot{\sffamily\small Version 1.0.0 \enspace / \enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\rfoot{\sffamily\small\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height 0.65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\newtheoremstyle{blue}{8pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{rust}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{sea}}{}{0em}{}
+\titlespacing*{\section}{0pt}{5pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+\usepackage{caption}
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\thinspace#1}}
+\newcommand{\front}[2]{
+{\color{rust}\sffamily\small\bfseries #1\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont #2\par}
+\vspace{7pt}
+{\sffamily\bfseries Gabriel Magalh\~aes Nunes Guimar\~aes}\quad
+{\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233}}
+\par\vspace{3pt}
+{\sffamily\small Preprint \textperiodcentered{} Version 1.0.0 \textperiodcentered{} 29 December 2026
+\textperiodcentered{} Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\par\vspace{6pt}
+{\color{rulecol}\hrule height 0.8pt}
+\vspace{6pt}}
+\newcommand{\entry}[3]{\noindent\parbox[t]{.065\linewidth}{\sffamily\bfseries\color{rust}#1}\parbox[t]{.85\linewidth}{#3}\hfill\hyperref[#2]{\sffamily\bfseries\pageref*{#2}}\par\vspace{6pt}}

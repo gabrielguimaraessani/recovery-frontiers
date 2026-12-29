@@ -1,0 +1,204 @@
+\section{How a mismatch between channels changes selection}
+\label{sec:mismatch}
+
+\subsection{The directional gain}
+Use the anchored polynomial and orbit of Section~\ref{sec:multiple}
+with $2d=q+1$, $M=q+a$, $1\le a\le m/2$ and $\xi=\log(q)/m=o(1)$.
+For $|\omega|=1$, let $\kappa_\omega$ be the greatest $c\ge0$ for
+which a signal with top coefficient $c\omega$ has sample norm at
+most one. Write $\delta=q\alpha-p$, $t=(q+1)\delta/2$, $\gamma=2\pi/m$.
+
+\begin{theorem}[All directions]\label{thm:directions}
+For $\omega=e^{i\varphi}$ uniformly in $\varphi$ and $a$,
+\[
+ \kappa_\omega^{-1}=\gamma(1+O(\xi))\,
+ \max_{0\le j\le a}
+ \frac{|\sin(\varphi+\pi(j\alpha+t))|}{2-\mathbf1_{\{j=0\}}}.
+\]
+For fixed $a$, $\kappa_1\sim m^2/(\pi^2(a+1/2))$ and
+$\kappa_i\sim m/(2\pi)$.
+\end{theorem}
+\begin{proof}
+Put $\phi_j=2\pi j\alpha$ and
+$L(v)=\prod_{j=0}^{q-1}2\sin((v-\phi_j)/2)$.
+The signal with coefficient $\omega$ and zeros on this first grid is
+\[
+ T_\omega(v)=L(v)(A\cos(v/2)+B\sin(v/2)),\qquad
+ A-iB=\omega i^q\exp(i\pi\alpha q(q-1)/2).
+\]
+This follows from the leading exponential. Every signal with coefficient
+$c\omega$ is uniquely $cT_\omega+U$ where $U$ interpolates the
+first-grid data at degree $(q-1)/2$. At $v=\phi_j+2\pi\delta$, the
+second factor of $T_\omega$ has modulus
+$|\sin(\varphi+\pi(j\alpha+t))|$ since $q$ is odd.
+
+Here $|L(v)|=\gamma(1+O(\xi))$ since the small factor is
+$2|\sin\pi\delta|$ and the others have product $q(1+O(\xi))$
+by Section~\ref{sec:multiple}. If the first-grid data $u_j$ are
+bounded by one then $U(v)=u_j+O(\xi)$. Indeed the diagonal cardinal
+product is $1+O(\xi)$, and each off-diagonal term at grid distance
+$l/q$ is $O(1/(ml))$ by dividing $L(v)$ by the corresponding sine
+and the nodal product. Their sum is $O(\xi)$.
+
+Thus feasibility requires
+$c|T_\omega(v)|\le 2-\mathbf1_{\{j=0\}}+O(\xi)$, since $u_0=0$.
+Conversely take $c$ equal to the reciprocal of the stated leading
+term, prescribe $u_j=-cT_\omega(\phi_j+2\pi\delta)/2$ for
+$1\le j\le a$ and zero elsewhere. Both the data and the new readings
+are bounded by $1+O(\xi)$. Rescale for feasibility. The first two
+directions are distinct modulo $\pi$, so the maximum is positive.
+The special cases use $t=(1+O(1/m))/(2m)$.
+\end{proof}
+
+A signal realizing $\kappa_1$, divided by $\kappa_1$, has continuous
+norm $O(q)$ on the circle. Indeed $\kappa_1\ge1/2$ by using
+$(\cos(dv)-1)/2$. Subtract $\cos(dv)$ from the normalized signal.
+The lower-degree remainder has bounded first-grid data. Each cardinal
+function there has bounded uniform norm. To see this, omit the nearest
+rational grid point to an evaluation point. The product of distances
+to the others is at most $q$ on the regular grid by the multiple-angle
+sine inequality. Perturbing the other factors costs at most
+$\exp(O(\xi))$ since the distances are at least $1/(2q)$ in turns
+and their reciprocals sum to $O(q\log q)$. If a different point is
+omitted, the inserted nearest factor is $O(1/q)$ and the removed
+factor has size $\gg1/q$. Divide by the nodal product of order $q$
+and sum over the $q$ cardinal functions.
+
+\subsection{A two-channel experiment on an ordered chain}
+Consider the four sites $r=(-1,0,A,B)$ near $(-1,0,1,8/3)$ with
+masses $b=(33,55,9,9)$. Each consecutive pair $(x,y)$ has
+\[
+ (y-x)/(1+(1-1/A)x+((B-A-A^2)/(A^2B))xy)=A .
+\]
+Take $S_1=\{0\}$ and $S_2=\{-1,A\}$ using site values. Write
+$p_S(X)=\prod_{r\in S}(X-r)$, $M_j(S)=\sum b_l r_l^j p_S(r_l)$.
+Their zeroth moments
+\[
+ u_1=-33+9A+9B,\qquad u_2=-55A+9(B+1)(B-A)
+\]
+give a smooth inverse chart on a small square $[-R,R]^2$ about zero
+since the determinant at the center is $1224$.
+
+For the rational refit in Section~\ref{sec:changes} with separation
+$\eta>0$ let $P_\pi$ be the largest ratio over proper budgets of the
+best error using a prefix of list $\pi$ to the best error using any set
+of that size. Write $P_*=\min_\pi P_\pi$. Let $D_\pi$ contain $i=1,2$
+if the corresponding prefix misses $S_i$. Then uniformly for
+sufficiently small $R,\eta$,
+\begin{equation}\label{eq:localregret}
+ P_\pi/P_*\asymp
+ \max_{i\in D_\pi}\frac{\eta+\max(|u_1|,|u_2|)}{\eta+|u_i|}.
+\end{equation}
+Indeed the uniform refit error is comparable to
+$\eta^{|S|}\max_{0\le j<4-|S|}\eta^j|M_j(S)|$.
+To see this, symmetrize the numerator and divide the retained
+denominator by each linear factor in $y=1+x^2$. Discarding polynomial
+parts leaves $(-\eta)^{|S|}A_S(y)/B_S(y)$ before the final division by
+the retained denominator, where
+\[
+ B_S(y)=\prod_{r_l\notin S}(y+\eta r_l),\qquad
+ A_S(y)=\sum_{r_l\notin S} b_l p_S(r_l)B_S(y)/(y+\eta r_l).
+\]
+All denominators stay uniformly bounded above and below on $[1,5]$.
+The distance of $A_S$ from multiples of $B_S$ of the allowed degrees
+is comparable to its coefficient norm by bounded monic remainder
+and norm equivalence. Its descending coefficients are a uniformly
+invertible triangular transform of the first $4-|S|$ Laurent
+coefficients $(-\eta)^j M_j(S)$ of $A_S/B_S$.
+At the center only $S_1,S_2$ have zero zeroth moment among proper
+nonempty sets, and both first moments are nonzero by substitution.
+The two sets are incompatible as prefixes and either may be missed
+alone. This proves \eqref{eq:localregret}.
+
+Put $y=3-2\cos v$, $x=(y-1)/4$, and use the calibrated channels
+\[
+ F_i(v;u)=x^{d-2}G_i(y;u),\quad
+ G_1=A_{S_1}(y),\quad G_2=(y-1)A_{S_2}(y).
+\]
+For $d\ge3$ these have zero anchors and real top coefficients
+$\ell_d u_i$ with $\ell_d=2(-1)^d/4^{d-2}$.
+Observe at the same $M$ orbit points in both channels
+\[
+ F_i(v;u)+H_i(v)+e_i(v),\qquad |e_i(v)|\le\epsilon,\qquad
+ \|H_1-H_2\|_{\infty,\mathrm{circle}}\le\tau.
+\]
+The nuisances $H_i$ are arbitrary real anchored trigonometric
+polynomials of degree below $d$. A supplied nominal vector obeys
+$\|\bar u-u\|_\infty\le\rho$. The observations are samples of the
+two displayed channels, not evaluations of the original refit error.
+
+\begin{theorem}[Transition with mismatch]\label{thm:mismatch}
+In the regime of Theorem~\ref{thm:directions} let
+\[
+ D=\min\{R,\rho,d(\epsilon+\tau),\epsilon\kappa_1/|\ell_d|\}.
+\]
+Over deterministic rules choosing a list from the data and nominal
+vector, with the supremum over all admissible inputs, one has
+\[
+ \boxed{\qquad \inf_{\mathcal A}\sup P_{\mathcal A}/P_*
+          \asymp 1+D/\eta .\qquad}
+\]
+\end{theorem}
+\begin{proof}
+Two feasible states differ by at most $2\epsilon\kappa_1/|\ell_d|$
+in each coordinate by applying the definition of $\kappa_1$ to half
+the difference of their noiseless signals. The prior gives the first
+two bounds. To get the remaining one, take the channel difference
+and choose sample points near $\pi$ and $\pi+d^{-1/2}$. Each is
+available within $O(1/q)$ by grid comparison. Their $y$ values are
+$5-O(1/d)$ with separation $(1+o(1))/d$. Their envelopes $x^{d-2}$
+are bounded below. After removing the envelopes we know
+$G=G_1-G_2$ at both points within $O(\epsilon+\tau)$.
+At $\eta=0$, $G=y^2u_1-y(y-1)u_2$. The Jacobian in $u$ of the
+first value and the divided difference is therefore
+\[
+ \begin{pmatrix}25&-20\\10&-9\end{pmatrix}+O(\eta+1/d)
+\]
+by smooth dependence, including the mixed $y,u$ derivatives.
+The constant matrix has determinant $-25$. Integrating on segments
+gives a uniform lower Lipschitz estimate. Thus feasible states are
+within $O(d(\epsilon+\tau))$. Take a feasible state, miss only its
+larger coordinate in absolute value, and apply \eqref{eq:localregret}.
+
+For the lower bound assume $D>0$. Use nominal vector zero and states
+$u=(s,0)$ and $u'=(0,-b)$ with $s=cD$, $c$ small.
+Choose $b$ by $G(5;u)=G(5;u')$. At $\eta=0$ the solution is
+$b=5s/4$, and the implicit function theorem gives
+$b/s=5/4+O(\eta)$ uniformly, since the solution vanishes at $s=0$.
+Let $\Delta$ denote subtraction between states. Then
+\[
+ \|\Delta F_1-\Delta F_2\|_\infty
+   \ll s\max_{0\le x\le1}x^{d-2}(1-x)\ll s/d .
+\]
+This uses $\|\partial_y \Delta G\|_\infty\ll s$ and the equality at five.
+
+Take an anchored polynomial $T$ with top coefficient one and sample
+norm $1/\kappa_1$, of continuous norm $O(q)$ as proved above. Set
+$H_i^*=-\Delta F_i+\ell_d\Delta u_i T$.
+These have degree below $d$ and zero anchors. Their difference has
+norm $O(s/d)$ because $q|\ell_d|=O(1/d)$.
+If $\tau\ge\epsilon$ use $H_i^*$ in the first state and zero in
+the other. Their mismatch is at most $\tau$ for small $c$.
+The remaining sample differences are $O(|\ell_d|s/\kappa_1)$.
+If $\tau<\epsilon$ use $H_1^*$ in both channels of the first state.
+The extra discrepancy is $O(s/d)=O(c\epsilon)$.
+In both cases the samples can agree at their midpoint by allowed
+errors. Some zero coordinate must be missed in one state, giving the
+lower bound by \eqref{eq:localregret}. The case $D=0$ follows since
+the ratio is at least one.
+\end{proof}
+
+The calibration matters. A mismatch comparable to measurement error
+preserves the order of the shared-channel guarantee. Larger mismatch
+can raise the information cost until either the prior or the top
+coefficient alone is more informative. With noiseless samples,
+injectivity recovers the moments even for unrestricted mismatch.
+
+\paragraph{Directional checks.}
+The program \texttt{mismatch\_check.py} solves 128 small linear programs
+in first-grid coordinates and cross-checks 32 in the full harmonic
+basis. At $m=338$, $a=3$ the numerical radii are approximately
+$3400.37$ in the real direction, $56.29$ in the imaginary direction
+and $5897.14$ at angle $-\pi(t+a\alpha/3)$. These are floating-point
+estimates. The angular difference matters even with precisely the
+same anchor, degree and sample sites.

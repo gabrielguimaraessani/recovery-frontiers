@@ -1,0 +1,111 @@
+\section{When preserving the winner forces identical parameters}
+\label{sec:sharing}
+
+Take $L_1=x$, $L_2=y$, $L_3=1-x-y$ and $\sigma(v)=1/(1+v^2)$.
+For positive parameters $\theta=(A,B,C,D,w,z,\tau)$ set
+\[
+ f_\theta(u)=w\sigma(A-Bu)+z\sigma(C+Du),\qquad
+ g_\theta(t)=f_\theta(1/(1+\tau^2t)).
+\]
+The original shared classifier has logits $g_{\theta_0}(L_i^2)$
+with $f_{\theta_0}$ strictly increasing on $[0,1]$.
+After compression allow \emph{independent} positive tuples
+$\theta_i$ for each class. We first evaluate with exact arithmetic.
+
+\begin{theorem}\label{thm:sharing}
+Preserving the winner at every input with a unique original winner
+as a unique winner is equivalent to both of the following conditions.
+\begin{enumerate}
+\item All three new parameter tuples are identical.
+\item For their common tuple, $R$ below is nonnegative on $[0,1]$
+and is not identically zero:
+\[
+ R=wB(A-Bu)(1+(C+Du)^2)^2-zD(C+Du)(1+(A-Bu)^2)^2.
+\]
+\end{enumerate}
+These conditions also preserve every pairwise comparison and all ties.
+\end{theorem}
+\begin{proof}
+For any pair take the corresponding two $L$ values both equal to
+$-v$ for $v>0$. The remaining value is $1+2v$. Perturbing the pair
+slightly in opposite directions exposes either as the unique winner.
+Continuity forces the new two logits to agree there. Thus the three
+functions $g_{\theta_i}$ agree on $t>0$ and hence as rational functions.
+
+To recover $\tau$, put $s=1+\tau^2t$. The function is
+\[
+ \frac{ws^2}{s^2+(As-B)^2}+\frac{zs^2}{s^2+(Cs+D)^2}.
+\]
+It has exactly one real zero, $t=-1/\tau^2$. The common $\tau$ now
+recovers $f_\theta$ by variable substitution. Its simple poles at
+$(A\pm i)/B$ and $(-C\pm i)/D$ have opposite signs of the real
+part between pairs. Neither pair can cancel. Their imaginary and
+real parts recover $B,D$ and $A,C$, respectively. Each principal
+part then determines its weight, proving equality of the tuples.
+
+For $0\le s<t$ choose two affine values $-\sqrt s,-\sqrt t$.
+The third exceeds both in absolute value. Preservation of the unique
+winner forces $g(s)>g(t)$, equivalently strict increase of $f$ on
+$(0,1]$ and by continuity on $[0,1]$. Its derivative has numerator
+$2R$ over a strictly positive denominator. The polynomial condition
+is equivalent to strict increase by integration. Conversely that
+increase with shared parameters gives the original ordering.
+\end{proof}
+
+\subsection{Intermediate rounding on a finite input grid}
+A shared scalar function taking only finitely many values cannot
+preserve every unique winner on the plane. Choose two distinct squares
+having equal output and use the same negative inputs as in the proof.
+On a finite grid an exact threshold can be proved.
+
+Take $\theta_0=(59,47,25,21,64,64,64)/64$ and inputs
+$(j/32,k/32)$, $-32\le j,k\le32$ integral. The original model meets
+the monotonicity hypothesis. The smallest degree-five Bernstein
+coefficient of $R$ is $68715669/1073741824>0$, verified by expanding
+each $u^i$ using coefficients $\binom{j}{i}/\binom{5}{i}$ for $j\ge i$.
+Round every parameter, multiplication, addition, subtraction and
+reciprocal to the nearest multiple of $2^{-b}$, breaking ties toward
+an even integer numerator. Evaluate each $\sigma$ by squaring, adding
+one and taking the reciprocal. Assume no overflow and no fused
+operations. Inputs are exact for $b\ge5$.
+
+\begin{proposition}\label{prop:grid}
+For this grid and arithmetic, among integers $b\ge5$ the complete
+set of maximizing classes is preserved everywhere exactly when
+$b\ge13$.
+\end{proposition}
+\begin{proof}
+Every absolute affine value lies in $\{j/32:0\le j\le96\}$.
+The minimum gap of the exact model between consecutive magnitude
+levels, by 96 rational comparisons, is
+\[
+ \frac{35937210772108733696}{703788762815513416730065}
+ >\frac1{20000}.
+\]
+For $b\ge6$ all parameters are exact. Write $e=2^{-b-1}$.
+On a rounded input a call to $\sigma$ adds at most $2e$ in error
+relative to the exact call on that input. The reciprocal is
+1-Lipschitz on $[1,\infty)$ and adding one is exact. The function
+$\sigma$ itself is 1-Lipschitz, by $2|x|\le1+x^2$.
+The first layer costs $2e$. The two branches cost at most
+$(3+2B)e$ and $(3+2D)e$, including propagation. The output weights
+are one and the sum is exact. Thus each logit differs by at most
+$65e/8$. Twice this is below $1/20000$ for $b\ge18$. Equal inputs
+remain tied by the shared arithmetic.
+
+For the remaining precisions, \texttt{sharing\_check.py} evaluates all
+97 scalar values by both integer and rational rounding. It compares
+all 4,225 winner sets with the exact ranking at each precision.
+\[
+\begin{array}{c|rrrrrrrrr}
+ b&5&6&7&8&9&10&11&12&13\text{--}17\\\hline
+ \text{Changed sets}&1389&1384&697&388&146&96&56&16&0\\
+ \text{Disjoint sets}&150&334&126&84&16&16&16&0&0
+\end{array}
+\]
+At 12 bits, preserving at least one original maximizer is insufficient
+to preserve its entire set. These finite checks and the uniform gap
+bound prove the proposition.
+\end{proof}
+The threshold is specific to this grid and computation order.
+It is not a bound for hardware floating point or other trained models.

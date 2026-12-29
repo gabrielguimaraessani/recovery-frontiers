@@ -1,0 +1,317 @@
+\section{Depth three. Reciprocal resonances and the singular locus}
+\label{sec:resonance}
+
+We classify the real singular locus throughout the one-collision family
+$(R_1,R_2,R_3)=(A,1/3,1/3)$ with fixed coefficients. In addition to
+a smooth singular curve, a transverse pair of curves and an isolated
+zero of the reduced determinant are possible. Reversing the first
+root pair can change the smallest singular power even when the order
+of the determinant is unchanged.
+
+\subsection{Coordinates and four-column reduction}
+For clarity, the original map takes ten parameters
+$(x_j,A_j,B_j)_{j=1}^3,C$ to $X_{1,0},\ldots,X_{1,9}$ by
+\[
+ X_{4,i}=C,\qquad X_{j,0}=x_j,\qquad
+ X_{j,i+1}=\frac{X_{j,i}+(1+A_jX_{j,i})X_{j+1,i}}
+ {1-B_jX_{j,i}X_{j+1,i}}.
+\]
+Let $J$ be its full Jacobian. Write $a_j,b_j$ for the distinct nonzero
+real roots of $1+A_j X+B_j X^2$. Assume adjacent pairs disjoint and
+$C=a_4\ne0$ outside the last pair. Set
+\[
+ R_j=\frac{1-a_{j+1}/a_j}{1-a_{j+1}/b_j},\quad
+ s_j=\frac{x_j-a_j}{x_j-b_j},\quad t_1=(a_1-b_1)s_1,\quad Q_1=(a_1-b_1)^{-1}.
+\]
+For $j=2,3$ set $u_j=(a_{j-1}-b_j)/(a_{j-1}-a_j)$,
+$l_j=(b_{j-1}-b_j)/(b_{j-1}-a_j)$, $t_j=(l_j-u_j)s_j$ and
+$Q_j=l_j/(l_j-u_j)$. Write $(t,v,w)=(t_1,t_2,t_3)$ and
+$(Q,h,g)=(Q_1,Q_2,Q_3)$. The chart $a_1,(t_j,Q_j,R_j)_{j=1}^3$
+is locally invertible even at zero seeds. Indeed $Q_1$ gives $b_1$,
+then $R_{j-1}$ gives $a_j$ and $Q_j$ gives $b_j$ by nonsingular
+fractional linear equations. Finally $R_3$ gives $C$. The small
+variables $t,v,w$ approach zero through nonzero values.
+
+Set $s=1/3$ and assume $1,s,s^2,s^{-1},A/s,A^{-1}/s$ are distinct.
+Thus among $1,L_j,H_j$, where $L_0=1$, $L_j=L_{j-1}R_j$ and
+$H_j=L_{j-1}R_j^2$, only $H_2=L_3$ collides. Define
+\[
+ z_i=s^i,\quad N_i=1+(1-g)wz_i,\quad D_i=1-gwz_i,\quad
+ U_0=1,\quad U_{i+1}=sU_iN_i/D_i,
+\]
+\[
+ F_i=1+(1-h)vU_i,\quad E_i=1-hvU_i,\quad
+ W_0=1,\quad W_{i+1}=AW_iF_i/E_i .
+\]
+The cross-ratio update gives $X_{1,i}=a_1+tW_i/(1-QtW_i)$.
+Put $\Delta f_i=f_{i+1}-f_i$, $\mathcal D f=ND\,\Delta(f/U)$ and
+\[
+ P^+=WF(AF-E),\qquad P^-=E(E-AF)/(AW),\qquad
+ Y^\pm=\mathcal D P^\pm,\quad Z^-=\mathcal D1,\quad Z^+=\mathcal D U^2.
+\]
+Products of sequences are entrywise. Put
+\[
+e_b=(b^i)_{i=0}^7,\qquad
+\mathcal V=\operatorname{span}\{e_1,e_s,e_{s^2},(i s^{i-1})_i\}.
+\]
+Brackets denote the quotient by $\mathcal V$ in any fixed basis.
+
+Here are the elimination details needed for the inverse estimates.
+Divide the chart columns in order $(a_1,t,Q,A,v,h,R_2,w,g,R_3)$ by
+\[
+ 1,\ 1,\ t^2,\ t,\ t,\ tv^2,\ tv,\ tv,\ tvw^2,\ tvw.
+\]
+Call the resulting matrix $B$. Multiply rows by $(1-QtW_i)^2/W_i$,
+retain the initial row, and difference with multiplier $F_i E_i$,
+pivoting on $t$. Differentiating before imposing $R_2=R_3=s$
+leaves the columns
+\[
+ P^-+Q^2t^2P^+,\ P^+,\ FE/A,\ U,\ U^2,\
+ U_i i/s,\ U_i\sum_{j<i}\frac{z_j}{N_jD_j},\
+ U_i\sum_{j<i}\frac{z_j^2}{N_jD_j},\
+ U_i\sum_{j<i}\frac{j s^{j-1}}{N_jD_j}.
+\]
+Remove $Q^2t^2P^+$ from the first and replace $FE/A$ by $1$ using
+$U,U^2$. Apply $\mathcal D$, retaining an initial row and pivoting on
+$U$. This gives $Y^-,Y^+,Z^-,Z^+$ followed by
+$ND/s,z,z^2,(i s^{i-1})_i$. The last four span $\mathcal V$
+uniformly. All the row changes have uniformly bounded inverses.
+
+\subsection{Classification}
+Let $\nu=2$ for $g\ne-7/8$ and $\nu=3$ otherwise. Define
+\[
+ Z_*=[Z^+]/w^\nu,\quad
+ \mathcal H=|\det([Y^-],[Y^+],[Z^-],Z_*)|,\quad
+ \Gamma=\|[Y^-]\wedge[Z^-]\wedge Z_*\|.
+\]
+Continuation at $w=0$ is analytic for the columns. At zero the
+frequencies of these four columns in determinant order are
+$A^{-1}/s,A/s,1/s,s^{\nu+1}$. Write $a=s^{\nu+2}$.
+The direct case is $A=a$. The reciprocal case is $A^{-1}=a$.
+Use $(u,H)=(v,h)$ in the direct case and $(-v,1-h)$ in the reciprocal
+case. This substitution accompanied by inversion of $A$ interchanges
+$P^+$ and $P^-$.
+
+\begin{theorem}\label{thm:resonant-chart}
+For this entire chart and arbitrary relative seed rates,
+\[
+ \sigma_{\min}(J)\asymp \mathcal H\min\left\{
+ \frac{|t|^2}{\Gamma},\ |tv^2w^\nu|,\ |tvw^{\nu+1}|\right\}.
+\]
+At $\mathcal H=0$ the derivative is singular. Away from both exceptional
+cases $\mathcal H\asymp\Gamma\asymp1$. In the direct case
+$\Gamma\asymp1$. In either exceptional case put
+$G_0=1$, $(s^j-1)G_j=(1+g(s^{j-1}-1))G_{j-1}$, and use the analytic
+coordinate $V=u/G(w)$, where $G(X)=\sum G_j X^j$. Let $r=|V|+|w|$,
+$F(g)=26g^2-14g-33$, and define the linear form
+\[
+ \Pi_1=\begin{cases}
+ -80(160H+41)V/6561-1280 F(g) w/(2187(8g+7)),&\nu=2,\\
+ 484(-(242H+61)V+597w)/59049,&\nu=3.
+ \end{cases}
+\]
+The following list gives the reduced singular locus and the additional
+factor $\Gamma$ in the reciprocal case.
+\begin{enumerate}
+\item If $\Pi_1$ is a nonzero linear form, there is a smooth analytic
+curve tangent to $\Pi_1=0$. The quantity $\mathcal H$ is comparable to
+distance from the curve. Its contact order with the tangent line is
+$k\in\{2,3,4\}$, determined below, and $\Gamma\asymp |\Pi_1|+r^k$
+in the reciprocal case.
+\item Otherwise $\nu=2$, $H=-41/160$ and
+$g=g_\pm=(7\pm\sqrt{907})/26$. Define
+\[
+ \Pi_2=\frac{11011}{349920}V^2-\frac{1210}{2187}Vw+
+ \frac{116960\mp3889\sqrt{907}}{28431}w^2 .
+\]
+At $g_-$ the reduced zero is isolated and $\mathcal H\asymp r^2$.
+At $g_+$ there are two transverse analytic branches tangent to the
+two real factors of $\Pi_2$. Then $\mathcal H$ is comparable to the
+product of distances to the branches. In both reciprocal cases
+$\Gamma\asymp |\Pi_2|+r^3$.
+\end{enumerate}
+Here the locus includes the analytic continuation to zero. The original
+regular model uses only $tvw\ne0$.
+\end{theorem}
+
+\begin{proof}
+\textit{Frequencies.}
+Any four distinct frequencies outside $1,s,s^2$ give independent
+classes $[e_b]$. Indeed, the eight columns including $\mathcal V$
+are independent by interpolation at simple nodes and one double node
+at $s$. The first three frequencies in the statement follow directly
+from $U_i=s^i,W_i=A^i$ at the origin. The recurrence for $G$ has
+bounded coefficient multipliers and gives
+\[
+ G(sX)/G(X)=\frac{1+(1-g)X}{1-gX},
+ \qquad U_i=z_iG(wz_i)/G(w).
+\]
+Since $Z^+=UN(sN-D)$, define $c_j$ by
+\[
+ \sum c_j X^j=G(X)(1+(1-g)X)(s-1+(s(1-g)+g)X).
+\]
+Then $G(w)Z^+=\sum c_j w^j e_{s^{j+1}}$. We have $c_0=s-1$,
+$c_1=-2d$, $c_2=d(g+7/8)$ with $d=(s-1)g-s$. The root formulas
+exclude $g=-1/2$ since it forces $b_3=0$. At $g=-7/8$ we have
+$c_3=-27/1664$. This proves the continuation assertion and settles
+all the cases of nonvanishing determinants and wedges at the origin.
+
+\paragraph{Resonant column.}
+Use the orientation $(a,u,H)$ specified above and put $\rho=a/s$.
+Define $T(X)=XG(wX)$ and a series $\mathcal W(0)=1$ by
+\[
+ \mathcal W(sX)(1-HVT(X))
+ =\mathcal W(X)(1+(1-H)VT(X)).
+\]
+The recursion divides by $s^j-1$ at order $j>0$. Each coefficient
+of $X^j$ is homogeneous of degree $j$ in $(V,w)$. Thus evaluation
+at fixed $X$ is legitimate for finite Taylor expansions. In the
+chosen orientation $W_i=a^i\mathcal W(z_i)/\mathcal W(1)$.
+Set
+\[
+ \begin{aligned}
+ K(X)&=\frac{\mathcal W(X)}{G(wX)}
+ (1+(1-H)VT(X))\big((a-1)+(a(1-H)+H)VT(X)\big),\\
+ Y(X)&=(1+(1-g)wX)(1-gwX)\big(\rho K(sX)-K(X)\big),\\
+ \Pi_j&=[X^j]Y(X)-(\rho-1)(a-1)c_{\nu+j}w^j/c_\nu .
+ \end{aligned}
+\]
+Here $[X^j]$ takes a series coefficient. Substitution in $P^+/U$
+gives $\rho^iG(w)K(z_i)/\mathcal W(1)$ in this orientation. Hence
+multiplying the resonant column by $\mathcal W(1)/G(w)$ and subtracting
+$(\rho-1)(a-1)G(w)Z_*/c_\nu$ leaves
+\[
+ \sum_{j=1}^m \Pi_j[e_{\rho s^j}]+O(r^{m+1})
+\]
+to each finite order $m$. Each new frequency is independent of the
+three other leading classes, whose frequencies are $a^{-1}/s,1/s,\rho$.
+
+\paragraph{Finite polynomial tests.}
+The recurrence gives the displayed $\Pi_1=\alpha V+\beta w$.
+For a nonzero linear form, take $k$ to be the first $j\ge2$ for which
+$\Pi_j$ does not vanish identically on that line. We give the polynomial
+identities bounding this test, reproduced in
+\texttt{resonance\_check.py}. If $\alpha=0$, then $\Pi_2(1,0)$ is
+$11011/349920$ for $\nu=2$ and $74620/2381643$ for $\nu=3$.
+If $\beta=0$, the only possibilities are $\nu=2$, $g=g_\pm$,
+and $\Pi_2(0,1)$ is the nonzero coefficient of $w^2$ displayed in the
+theorem, independently of $H$.
+For $\alpha\beta\ne0$, take reduced numerators
+$P_j=\operatorname{num}\Pi_j(-\beta/\alpha,1)$.
+The denominators divide a rational multiple of
+$((8g+7)(160H+41))^8$ for $\nu=2$ and $(242H+61)^8$ for $\nu=3$.
+For $\nu=3$ one finds $\gcd_H(P_2,P_3)=1$. For $\nu=2$ the identity
+up to a rational unit is
+\[
+ \gcd_g\big(\operatorname{Res}_H(P_2,P_3),
+             \operatorname{Res}_H(P_2,P_4)\big)
+ =(8g+7)F(g)^6 .
+\]
+Both factors are excluded here, proving $k\le4$.
+
+If $\alpha=\beta=0$, substitution gives precisely the quadratic
+$\Pi_2$ of the theorem. Its discriminant in $V$ at $w=1$ has sign
+$\pm$ at $g_\pm$. Furthermore, at $H=-41/160$, before specifying $g$,
+\[
+ \gcd_g\big(F(g),\operatorname{num}
+ \operatorname{Res}_V(\Pi_2(V,1),\Pi_3(V,1))\big)=1 .
+\]
+Together with $\Pi_2(1,0)\ne0$ this excludes common projective zeros of
+$\Pi_2,\Pi_3$ at both specializations.
+
+\paragraph{Local geometry.}
+When $\Pi_1$ is nonzero, the signed determinant has first term a
+nonzero multiple of $\Pi_1$. The implicit function theorem gives the
+smooth curve and the distance comparison. On the tangent line the
+first nonzero term has degree $k$ by the frequency independence.
+In the reciprocal wedge the resonant column occurs together with
+$[Z^-],Z_*$. The terms of degree below $k$ are divisible by $\Pi_1$.
+Modulo the two leading classes at $1/s,\rho$, the classes at
+$\rho s,\rho s^k$ are independent. Thus the wedge equals $\Pi_1$ and
+$\Pi_k$ times two vector coefficients independent at zero, up to
+$O(r^{k+1})$. Compactness on $r=1$ and homogeneity give
+$|\Pi_1|+|\Pi_k|\asymp |\Pi_1|+r^k$, so the error is absorbed.
+When $\Pi_1$ vanishes identically, the same argument uses $\Pi_2,\Pi_3$
+and an $O(r^4)$ error. The signed determinant now starts with a
+nonzero multiple of $\Pi_2$. Definiteness gives the isolated zero.
+For the indefinite case the analytic Morse lemma gives a product
+of two local analytic coordinates, proving the branch and distance
+claims.
+
+\paragraph{Undoing the column scales.}
+Suppose $\mathcal H>0$ and solve $B\xi=y$. Measure coefficients as
+linear functionals of $y$. In the four-column quotient after division
+by $w^\nu$, all inverse rows are $O(1/\mathcal H)$. By cofactors
+the row for $Z_*$ has norm $\asymp1/\mathcal H$, since the first
+three columns stay independent. The row for $[Y^+]$ has norm
+$\asymp\Gamma/\mathcal H$. The quotient right hand side is obtained
+by uniformly invertible row changes and projection, preserving these
+comparisons. Restoring $Z^+$ produces a coefficient of size
+$\asymp |w|^{-\nu}/\mathcal H$. In the four remaining coordinates
+of $\mathcal V$, the leading terms $c_0 z,c_1w z^2$ force coefficients
+of sizes $\asymp |w|^{-\nu}/\mathcal H$ for $w$ and
+$\asymp |w|^{1-\nu}/\mathcal H$ for $g$. Indeed the remainder of
+$Z^+$ after these terms divided by $G(w)$ is $O(w^\nu)$, and all
+other contributions are $O(1/\mathcal H)$, including the resulting
+coefficients for $R_2,R_3$.
+
+Undoing the $FE/A$ operation changes the $h$ coefficient by
+$O(v^2/\mathcal H)$, and the $Q$ coefficient differs from the
+$[Y^+]$ coefficient by $O(t^2/\mathcal H)$. The two pivot rows
+are $O(|w|^{-\nu}/\mathcal H)$. After dividing by the original column
+scales the $h$ and $g$ rows dominate these errors and every other
+row except possibly $Q$. This gives
+\[
+ \|J^{-1}\|\asymp \mathcal H^{-1}\max\left\{
+ \Gamma/|t|^2,\ |tv^2w^\nu|^{-1},\ |tvw^{\nu+1}|^{-1}\right\}.
+\]
+At $\mathcal H=0$ the reduction gives singularity directly.
+\end{proof}
+
+
+\paragraph{Sharp contact orders.}
+For $\nu=2$, take $(a_2,b_2)=(1,2)$, $a_3=4/5$,
+$b_3=(4g+2)/(5g+1)$ and $C=a_3b_3(1-s)/(b_3-sa_3)$.
+Take $a_1=162/(161-80H)$ and $b_1=2/(1-80H)$.
+Direct substitution gives the desired parameters for the following
+choices, excluding $H$ in
+$S=\{0,1,161/80,1/80,-1/80,-41/160\}$.
+At $g=-1$ the quadratic $P_2$ has two distinct real roots outside
+$S$ and $\operatorname{Res}_H(P_2,P_3)\ne0$, giving $k=3$.
+For $k=4$ take a real root of the irreducible degree-eleven factor
+of $\operatorname{Res}_H(P_2,P_3)$, which exists by odd degree.
+This $g$ avoids all rational exclusions from the root formulas as
+well as $F(g)=0$. The leading coefficients in $H$ of $P_2,P_3$
+and their linear subresultant are coprime to this factor, as are
+$P_2(j,g)$ for $j\in S$ (writing $H$ first). These polynomial tests
+are included in the script. Thus the common root is real, being a
+root of the nonzero linear subresultant, and lies outside $S$.
+The proved bound then gives order four. The rational example below
+has $k=2$. All three orders also occur after reversing the first pair.
+
+\paragraph{Realizations and independent checks.}
+Both quadratic cases occur. Choose
+\[
+ (a_1,b_1)=(108/121,4/43),\quad (a_2,b_2)=(1,2),\qquad
+ a_3=4/5,\quad b_3=\frac{4g_\pm+2}{5g_\pm+1},\quad
+ C=\frac{a_3b_3(1-s)}{b_3-sa_3}.
+\]
+Substitution gives the direct parameters. Swapping the first pair
+gives the reciprocal ones. For another check take
+$(a_1,b_1)=(243/241,3)$ and $(b_3,C)=(-1,8/19)$, retaining
+$a_2,b_2,a_3$. Let $w=\epsilon$, $t=\epsilon^6$ and take in order
+\[
+ u=w,\qquad u=cw,\qquad u=cw+f w^2,\qquad
+ c=\frac{10992}{1625},\qquad
+ f=-\frac{113967968129953472}{35520147685546875}.
+\]
+The smallest singular exponents are $13,14,15$ directly and $12,12,13$
+after the swap with $v=-u$. The script computes all ten exponents
+from the original derivatives in truncated rational series, choosing
+a pivot of least order at each step. Such a pivot divides all remaining
+entries, so invertible row and column operations suffice. Truncation
+is conclusive when every pivot is visible. The file
+\texttt{resonance.csv} records the symbolic tests and ten paths.
+These results concern fixed coefficients and the stated collision.
+Other multiplier families and simultaneous coefficient drift remain
+outside the classification.

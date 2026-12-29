@@ -1,0 +1,358 @@
+\section{Exact minimax interpolation with several extra readings}
+\label{sec:multiple}
+
+Let $T$ be a real trigonometric polynomial of degree at most $d$ with
+the exact anchor $T(0)=0$. The target is $C$ in its top harmonic
+$\Re(Ce^{id\theta})$. Observe $T(2\pi j\alpha)$ with arbitrary real
+errors in $[-1,1]$ for $1\le j\le M$. Write $A(d,M)$ for the optimal
+worst absolute error in $C$ over all estimators. Take
+\[
+ \alpha=[0;\overline{m,2}],\qquad p/q=p_{2n}/q_{2n},\quad n\ge1,
+ \qquad 2d=q+1,\qquad M=q+a.
+\]
+Here $p_0/q_0=0/1$, $q$ is odd, and $a\ge3$ gives $a-1$ extra
+readings. A known asymptotic comparison of gains would not by itself
+justify permanently discarding any reading. We identify a deletion
+rule that is exactly optimal once $m$ is sufficiently large.
+
+\begin{theorem}[The one-third deletion rule]\label{thm:third}
+Suppose $m\to\infty$ with $\log q=o(m)$. For each fixed $a\ge3$,
+the following prescription produces an exactly minimax linear
+interpolant for all sufficiently large $m$. In each pair
+$\{h,q+h\}$, $1\le h<a$, omit
+\[
+ k_h=
+ \begin{cases}
+ h & 3h<a,\\
+ q+h & 3h>a .
+ \end{cases}
+\]
+If $3h=a$ and $n\ge2$, omit $h$. If $3h=a$ and $n=1$, choose
+between the two omissions by the completion test below. At least one
+choice passes. Keep every other reading and the anchor.
+
+The same conclusion holds for varying $a$ with $3\nmid a$ provided
+$a\log q=o(m)$ and $a^3=o(m^2)$. In all cases the minimax error
+equals the norm of the specified square interpolant, attained by
+opposite signals compatible with zero observations.
+\end{theorem}
+
+\subsection{An exact finite test}
+Use lifts $x_j\in[-1/2,1/2)$ of $j\alpha$ modulo one. Write $K$ for
+the deletion set and $S=\{0,\ldots,M\}\setminus K$. Define
+\[
+ s(x)=2|\sin(\pi x)|,\qquad
+ D_j=\left(\prod_{\substack{i\in S\\i\ne j}}s(x_j-x_i)\right)^{-1},
+ \qquad j=0,\ldots,M .
+\]
+Thus $D_k$ for $k\in K$ includes every retained site. For $j\in S$
+let $\sigma_j$ be the sign of
+$\prod_{i\in S\setminus\{j\}}2\sin(\pi(x_j-x_i))$.
+The real cardinal functions of the $2d+1$ retained sites are the
+products of the $2d$ corresponding half-angle sine factors divided
+by their values at the cardinal site. Their top coefficients are
+$2\sigma_jD_j e^{i\pi x_j}$ up to a common rotation, by expansion.
+Thus the interpolant has error norm
+\begin{equation}\label{eq:manynorm}
+ B_S=2\max_{\tau_j=\pm1}
+ \left|\sum_{j\in S\setminus\{0\}}\tau_j D_j e^{i\pi x_j}\right|.
+\end{equation}
+In sums below $j$ runs over the retained noisy readings only.
+For any maximizing signs $\tau$, set the retained signal values
+to $\sigma_j\tau_j$. By the cardinal formula the absolute values
+of its omitted readings are $|R_h|$, where
+\begin{equation}\label{eq:manytest}
+ R_h=\frac1{D_{k_h}}\sum_j
+ \frac{\tau_jD_j}{2\sin(\pi(x_j-x_{k_h}))}.
+\end{equation}
+If $|R_h|\le1$ simultaneously, the constructed signal and its negative
+are compatible with the same zero transcript. Hence $A(d,M)=B_S$.
+The test suffices for optimality even at finite parameters. All
+possible maximizing signs up to reversal can be swept by a single
+cut in increasing $x_j$, since the directions in \eqref{eq:manynorm}
+lie in a semicircle and the maximum is realized by the signs of
+a projection.
+
+\subsection{The completion asymptotic}
+Put $t=m/(2\pi)$, $\xi=\log(q)/m$ and
+$\delta=q\alpha-p$. The continued fraction identities give
+$\alpha=1/m+O(m^{-2})$, $\delta=(1+O(1/m))/(mq)$.
+Each $x_j$ differs from its rational grid position $jp/q$, modulo
+one, by at most $2\delta$ when $a=o(m)$. The sites in a pair have
+the same grid position and separation $\delta$. In the following
+bounds either pair member can be retained, independently in each pair.
+
+Write $S$ as a perturbed $q$-grid $G$ (including $0$ and $a$)
+together with $q$ and $q+a$. At any $j\in G$ the product of distances
+$s$ to the other grid points is $q(1+O(\xi))$. Indeed the rational
+grid product is $q$ by the roots of unity formula, and at circular
+grid distance $b/q$ the relative perturbation is $O(1/(mb))$.
+Summing the logarithms proves the assertion. The estimate is unchanged
+when replacing one grid point by its partner. Put
+$\zeta=\xi+(a/m)^2$. The sites at the two ends therefore satisfy
+\begin{equation}\label{eq:manyend}
+ D_j=\frac{t^2}{a}(1+O(\zeta)),\qquad j=q,a,q+a .
+\end{equation}
+For an interior omitted $k=k_h$ and the selected partner $j_h$,
+\[
+ D_k=\frac{t^3}{h(a-h)}(1+O(\zeta)),\qquad
+ \frac{D_{j_h}}{s(\delta)D_k}=1+O(\xi).
+\]
+For the first estimates use $q s(\delta)=t^{-1}(1+O(1/m))$ and
+$s(l\alpha+O(\delta))=(l/t)(1+O(\zeta))$ for $1\le l\le a$.
+For the ratio compare the two grids directly, including the two
+additional distances to the end pairs.
+
+Here are useful bounds on the remaining terms, with absolute constants.
+For $j\in G$ away from the two end sites, let $y=jp/q\bmod1$ and
+$\rho_l=\|y-lp/q\|$, where double bars denote distance to the nearest
+integer. Then $D_j\ll 1/(q\rho_0\rho_a)$. Assign every $y$ to the nearer
+of the two centers. The other distance is $\gg a/m$, giving
+\[
+ \sum_{j\in G\setminus\{0,a\}}D_j\ll (m/a)\log q .
+\]
+Similarly after excluding $j_h$ as well,
+\[
+ \sum_{j\in G\setminus\{0,a,j_h\}}\frac{D_j}{s(x_j-x_k)}
+ \ll\frac1q\sum_y\frac1{\rho_0\rho_h\rho_a}
+ \ll \frac{m^2\log q}{h(a-h)} ,
+\]
+where the grid sum excludes the three centers. Assign the nearest
+center first. The product of the other two distances is at least a
+constant times $h(a-h)/m^2$ by the triangle inequality. The nearest
+distance contributes a harmonic sum.
+
+By \eqref{eq:manyend} the three endpoint vectors dominate the norm,
+and their directions tend to the positive real axis. Orient any
+maximizing projection toward that axis. Its angle tends to zero
+because the remaining mass is $O(\xi)$ times the endpoint mass.
+Hence every $\tau_j$ in a fixed small neighborhood of zero is $+1$.
+In \eqref{eq:manytest} the partner contributes $s_h(1+O(\xi))$,
+where $s_h=1$ if $k_h=h$ and $s_h=-1$ if $k_h=q+h$. The three
+endpoint terms give $-(a-h)/a+2h/a+O(\zeta)$. Thus
+\begin{equation}\label{eq:manycomp}
+ R_h=s_h-1+3h/a+O(\zeta).
+\end{equation}
+With the stated prescription the leading value is $3h/a$ below
+the threshold and $-2+3h/a$ above. If $3h\ne a$ both are separated
+from the boundary of the unit interval by at least $1/a$. This proves
+the varying-$a$ claim since $\zeta=o(1/a)$ there, and handles all
+noncritical pairs for fixed $a$.
+
+
+\subsection{Resolving the critical pair}
+Now let $a$ be fixed and $h=a/3$ integral. First suppose $n\ge2$.
+We sharpen \eqref{eq:manycomp} to
+\begin{equation}\label{eq:manysharp}
+ R_h=s_h+\frac{2\log p}{m}\frac{2h-a}{a}
+      +O_a\left(\frac1m+\xi\frac{\log p}m\right).
+\end{equation}
+In particular $p\ge 4m+4$ by the continued fraction recurrence.
+The correction is strictly negative for large $m$, so $s_h=1$
+passes the test.
+
+To verify the sharpening, put $P_j=\prod_{l=1}^j s(l\alpha)$,
+$P_0=1$. For $j$ in a pair indexed by $l\in\{0,\ldots,a\}$,
+the full-set inverse product is
+\[
+ (P_jP_{M-j})^{-1}=
+ \frac{t^a}{P_q\,l!(a-l)!}(1+O_a(1/m)).
+\]
+Indeed $P_{q+l}/P_q=P_l(1+O_a(1/q))$, by the displacement $\delta$.
+Multiplication by the distances to deleted sites, excluding the
+site itself if deleted, gives $D_j$. For $j=k_h$ this yields
+$t^2/(P_q h(a-h))$ up to relative error $O_a(1/m)$.
+For $j=q,a,q+a$ it gives $t/(P_q a)$ to the same accuracy.
+The partner ratio is also $1+O_a(1/m)$.
+Thus in the completion sum all four special terms have a common
+product factor which cancels, and their total is $s_h+O_a(1/m)$.
+Each selected member at another interior pair contributes $O_a(1/m)$,
+by the grid estimates above.
+
+It remains to sum the sites $a<j<q$. Let $\beta=p/q$.
+In a cell $y=l\beta+b/q$ modulo one with $l=0,h,a$ and
+$-p/2<b\le p/2$, $b\ne0$, one has
+\[
+ \frac{D_j}{s(x_j-x_k)}
+ =\frac{t^2}{q s(b/q)}
+  \frac{1+O_a(\xi+|b|/p)}
+       {\prod_{v\in\{0,h,a\}\setminus\{l\}} |l-v|}.
+\]
+To see this, use the $q$-grid product estimate and the two added
+factors. The near factor differs from $s(b/q)$ by relative
+$O(1/(m|b|))$, while each far one has relative error
+$O_a(m^{-1}+|b|/p)$ from $|l-v|/t$, with its ratio bounded away
+from zero. The cell sums of $1/(q s(b/q))$ equal
+$(\log p)/\pi+O(1)$ by comparison with $1/(2\pi|b|)$.
+Adding the factor $|b|/p$ gives $O(1)$. The signed leading
+terms in the middle cell cancel except for a possible unmatched
+boundary point. The outer cells have negative and positive signs
+respectively. Outside the three cells, the unsigned sum is
+$O_a(m^2)$, since the nearest distance is at least $\beta/2$
+and one can sum its inverse cube over the grid with factor $1/q$.
+Dividing by $D_k=t^3(1+O(\xi))/(h(a-h))$ now proves
+\eqref{eq:manysharp}.
+
+For $n=1$, $q=2m+1$ and $p=2$. Compare the two candidate deletion
+sets differing only at $h=a/3$. For both sets the argument $\theta$
+of the maximizing signed vector sum in \eqref{eq:manynorm}, oriented
+toward the positive real axis, satisfies
+\[
+ \theta=\pi(2a/3)\alpha+O_a(\log m/m^2).
+\]
+Indeed the three endpoint masses in \eqref{eq:manyend} are equal
+up to relative $O_a(\log m/m)$ and have phases
+$\pi\delta,\pi a\alpha,\pi(a\alpha+\delta)$. The other vectors
+have total imaginary part $O_a(\log m)$ even with arbitrary signs,
+since $|\sin(\pi x_j)|\ll \rho_0$ for the other grid sites and
+$\sum 1/(q\rho_a)\ll\log q$. Their total mass is $O_a(m\log m)$.
+Taking the argument gives the estimate.
+
+Every rational grid lift $x_j$ after perturbation is within
+$O(1/m^2)$ of some integer multiple of $1/q$. The sign boundary
+of the projection is $x=\theta/\pi+1/2$ modulo one. After multiplying
+by $q$ this is $q/2+4a/3+o(1)$, a half-integer up to $o(1)$.
+Consequently the two maximizing sign patterns $\tau$ agree on the
+shared readings, and are positive at either member of the critical
+pair. The cardinal signs $\sigma$ also agree at shared sites and at
+the exchanged positions, since the pair is consecutive in lift order.
+
+Write $i=h$, $j=q+h$, and let $\epsilon$ be their common assigned
+sign in the respective designs. Fix the other selected values at their
+shared maximizing signs and keep the anchor zero. For an interpolant
+using these values, its two readings satisfy $y_i=c+L y_j$, where
+$L>0$ is the cardinal function of $j$ evaluated at $i$ in the design
+retaining $j$. Positivity follows from consecutiveness. Moreover
+$L=1+O_a(\xi)$ by the partner ratio above and $c=O_a(\xi)$
+by the cancellation of the three endpoint terms at $h=a/3$.
+Setting $y_j=\epsilon$ or $y_i=\epsilon$ gives completions
+whose products with $\epsilon$ both tend to one. Their deviations
+from one are opposite up to the positive factor $L$, since
+\[
+ \epsilon(c+L\epsilon)-1=-L\left(\epsilon(\epsilon-c)/L-1\right).
+\]
+At least one completion lies in $[-1,1]$. The noncritical
+completions already pass for either omission. This proves
+Theorem~\ref{thm:third}.
+
+\subsection{Finite certificates}
+The script \texttt{multiple\_check.py} uses 192-bit Arb balls to check
+72 designs. It verifies strict order of all lifts, strict separation
+of the maximizing prefix up to global reversal, every coordinate
+of the completion test, and the reported decimal enclosures. At
+$m=338$, $q=677$, $d=339$, some examples are
+\[
+\begin{array}{rcrr}
+ \hline
+ M & M-2d & \text{Early omissions} & \text{Enclosure of }A(d,M)\\ \hline
+ 680&2&1&(5897.37155061,5897.37155062)\\
+ 681&3&1&(4426.08432994,4426.08432995)\\
+ 725&47&15&(374.90853277,374.90853278)\\
+ 757&79&26&(229.68173787,229.68173788)\\ \hline
+\end{array}
+\]
+An early omission at $h$ discards $h$ and a late one discards $q+h$.
+In each row the early omissions form an initial segment of the pairs.
+For example, the first row discards readings $1$ and $679$.
+The larger rows rely directly on the finite test and imply no uniform
+threshold on $m$ in the varying-$a$ theorem.
+
+
+\subsection{The curved threshold beyond one third}
+The pair test yields a broader sufficient condition. Set
+\[
+ S_0=\pi a\alpha,\quad x=\pi h\alpha,\qquad
+ h_*=\frac{1}{\pi\alpha}\arctan\frac{\sin S_0}{2+\cos S_0}.
+\]
+\begin{proposition}\label{prop:curved}
+Let $\xi=\log(q)/m=o(1)$ and $2\le a\le m/2$. If
+\[
+ \frac{\operatorname{dist}(h_*,\mathbb Z)}{a\xi}\longrightarrow\infty ,
+\]
+then for sufficiently large $m$ the interpolant that omits $h$ below
+$h_*$ and $q+h$ above it is exactly minimax.
+\end{proposition}
+\begin{proof}
+The hypothesis forces $a\xi=o(1)$ and hence $a=o(m)$.
+Keep the sines, instead of linearizing them in the grid estimates.
+The three endpoint inverse products are
+$t/(2\sin S_0)$ up to relative $O(\xi)$, and $D_{k_h}$ is
+$t/(4\sin x\sin(S_0-x))$ to that accuracy. The displacement of at
+most $2\delta$ produces relative error $O(1/q)$ even in the nearest
+nonzero pair distance. The partner still contributes
+$s_h(1+O(\xi))$. The three-center sum bound already proved gives
+$O(\xi)$ after division by $D_{k_h}$, uniformly in $h$. The endpoint
+directions converge to the same direction and all signs there and
+in the interior are positive after orientation. Thus
+\[
+ R_h=s_h+f(x)+O(\xi),\qquad
+ f(x)=\frac{2\sin x-\sin(S_0-x)}{\sin S_0}.
+\]
+This function increases from $-1$ to $2$ with derivative comparable
+to $1/S_0$. Its unique zero is at $x=\pi\alpha h_*$. Below the zero
+use $s_h=1$ and above it use $s_h=-1$. The distance to the closest
+failure threshold on the specified discrete range is bounded below
+by a constant times $\min(1,|h-h_*|)/a$, including the last pair
+$h=a-1$. This dominates the error. Apply \eqref{eq:manytest}.
+\end{proof}
+
+This criterion does not require $a^3=o(m^2)$. It leaves open small
+distances to integers, except in the cases resolved above.
+The threshold has expansion
+$h_*=a/3-\pi^2 a^3\alpha^2/81+O(a^5\alpha^4)$
+by taking the argument of $2+e^{iS_0}$.
+
+\clearpage
+\subsection{A complete sequence of 168 certified improvements}
+At $m=338$, $q=677$, \texttt{sweep\_check.py} uses $h_*$ only to
+order candidate choices. The independently sufficient ball test
+\eqref{eq:manytest} succeeds for every $a=2,\ldots,169$.
+All 168 certified upper bounds for the largest completion modulus
+are at most $0.99995698$. The risk decreases strictly at every step,
+as verified by disjoint enclosures. For the final design the omission
+set consists of $1,\ldots,50$ and $728,\ldots,845$. In particular
+\[
+ 123.17624952<A(339,846)<123.17624953,\quad
+ 0.00698463<\frac{A(339,846)}{A(339,678)}<0.00698464 .
+\]
+This last certificate applies even though the asymptotic sufficient
+condition of Proposition~\ref{prop:curved} need not hold at this
+scale. The complete masks are in \texttt{sweep.csv}.
+
+\begin{center}
+\includegraphics[width=\linewidth]{masks.pdf}
+\captionof{figure}{Certified masks for the first even convergent of
+$[0;\overline{338,2}]$. The horizontal coordinate is $a-1$.
+The right panel subtracts $h_*$ from the integer number of early
+omissions. The plotted error concerns the location, not the minimax
+risk.}
+\end{center}
+
+Let $b_a$ be the certified number of early omissions. The verifier
+also checks that $b_{a+1}-b_a\in\{0,1\}$ over this whole panel.
+Thus the next optimum can be implemented with at most two changes
+of retained samples, keeping a square interpolant throughout. If the
+count stays fixed, replace $q+a$ by $q+a+1$. If it increases, replace
+$b_a+1$ and $q+a$ by $q+b_a+1$ and $q+a+1$. This is a statement about
+the retained sets. The interpolation coefficients still need updating.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Readings & Extra & Early omissions & Minimax risk & Fraction of baseline\\
+\midrule
+679 & 1 & 0 & 8835.55560 & 0.501015\\
+681 & 3 & 1 & 4426.08433 & 0.250978\\
+697 & 19 & 6 & 890.13277 & 0.050474\\
+757 & 79 & 26 & 229.68174 & 0.013024\\
+783 & 105 & 34 & 177.72675 & 0.010078\\
+784 & 106 & 34 & 176.26313 & 0.009995\\
+846 & 168 & 50 & 123.17625 & 0.006985\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table is rounded for reading. At 783 readings the certified
+ratio exceeds $0.01007789$, whereas at 784 it is below $0.00999490$.
+Thus 106 extra readings are necessary and sufficient to go below
+one percent of the square-design minimax error on this orbit.
+The target degree and anchor remain fixed.

@@ -1,0 +1,69 @@
+{
+  "title": "Optimal sampling, singular chains and recovery frontiers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Guimarães, Gabriel Magalhães Nunes",
+      "orcid": "0000-0001-6289-2233"
+    }
+  ],
+  "description": "<p>We present six investigations on optimal sampling, singular rational chains, nested approximation and the preservation of decisions. For noisy arithmetic sampling, an explicit deletion rule attains the exact minimax error, and a directional analysis describes recovery when the channels disagree. We classify the singular locus of a depth-three family of rational difference chains. For nested rational approximation, we construct instances in which optimal orderings change repeatedly and determine the sharp worst nesting exponent when refits may use any nonnegative residues. Finally, we characterize the rational networks that preserve a classifier's decisions and determine an exact precision threshold on a specified grid.</p><p>The temporal central limit theorem for paired reciprocal Sudler products, for each fixed continued-fraction digit m &gt;= 1 as the time horizon grows, is proved in the separate companion preprint A temporal central limit theorem for paired reciprocal Sudler products (version 1.0.0, https://doi.org/10.5281/zenodo.25769393). Its proof is not reproduced in this volume.</p><p>Version 1.0.0, released on 2026-12-29 under CC-BY-4.0. The archive includes the English manuscript, editable LaTeX source, figures, verification programs and reference data. Generative AI assisted with mathematical derivations, exposition, code generation and checks.</p>",
+  "keywords": [
+    "optimal sampling",
+    "minimax interpolation",
+    "rational approximation",
+    "singular chains",
+    "continued fractions",
+    "decision boundaries",
+    "quantization"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25769393",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25764914",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25765169",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25765397",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25764442",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/recovery-frontiers",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/recovery-frontiers/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/recovery-frontiers/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Mathematical preprint, version 1.0.0, released on 2026-12-29. English version. License: CC-BY-4.0. ORCID 0000-0001-6289-2233. Generative AI assisted with mathematical derivations, exposition, code generation and checks."
+}

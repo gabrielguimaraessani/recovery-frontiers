@@ -1,0 +1,214 @@
+\section{Repeated changes in the optimal ordering}\label{sec:changes}
+
+We count a switch when the sets of exponent-optimal permutations on the
+two open sides of a breakpoint are disjoint. One permutation can return
+to optimality later. Thus switch count and the number of distinct lists
+needed to cover all scales are separate quantities.
+
+Use $n$ distinct real sites $r_i$, polynomial masses $a_i(t)$ of degree
+at most $D$ with $a_i(0)>0$, and separation $\eta=t^\lambda$ for fixed
+$\lambda>0$ as $t\downarrow0$. On $[-2,2]$ approximate
+$\sum_i a_i(t)/(1+x^2+\eta r_i)$ by retaining a subset $S$ of the
+denominator factors and refitting an arbitrary numerator of degree
+below $2|S|$ to the original target. With
+$p_S(z)=\prod_{i\in S}(z-r_i)$ put
+\[
+ M_j(S,t)=\sum_i a_i(t) r_i^j p_S(r_i),\quad
+ g_S=\min_{0\le j<n-|S|}\{\operatorname{ord}_t M_j(S,t)+j\lambda\},
+ \qquad m_k=\max_{|S|=k}g_S .
+\]
+The zero polynomial has order infinity. The uniform moment estimate
+from \emph{The Sharp Price of Nested Rational Approximation}~\cite{nested} gives
+least uniform error $\asymp t^{|S|\lambda+g_S}$. Thus the worst relative
+loss of a list $\pi$ against the optimum at each size has order
+$t^{-L_\pi}$, where $L_\pi=\max_{1\le k<n}(m_k-g_{S_k^\pi})$ and
+$S_k^\pi$ denotes its first $k$ indices. We minimize only this exponent.
+
+\begin{theorem}[Linearly many forced switches]\label{thm:changes}
+For each integer $d\ge2$ there are $n=2d+1$ integer sites and masses
+with nonnegative integer coefficients, positive constant terms and
+degree at most $\sum_{j=1}^d j^2$ such that the optimal family changes
+at precisely
+\[
+ \boxed{\lambda=j^2-1,\qquad 2\le j\le d.}
+\]
+At successive open ranges the first $d$ indices must alternate between
+two disjoint sets $U,V$, starting with $U$. Every continuation of the
+required prefix set is optimal. At each switch both families are optimal.
+Consequently a single input forces $d-1$ switches even though two fixed
+lists suffice across all scales.
+\end{theorem}
+
+\subsection{The two classes of sites}
+
+Take $r_i=5^{i-1}$ for $1\le i\le 2d+1$, $z=r_{2d+1}$ and
+$P(X)=\prod_i(X-r_i)$. Use
+$U=\{2,4,\ldots,2d\}$ and $V=\{1,3,\ldots,2d-1\}$.
+Define increments $u_j,v_j$ and their partial sums $c_j,e_j$ by
+\[
+ (u_j,v_j)=
+ \begin{cases}
+ (j^2,(j-1)^2),& j\text{ odd},\\
+ ((j-1)^2,j^2),& j\text{ even},
+ \end{cases}
+ \qquad c_j=\sum_{h=1}^j u_h,\qquad e_j=\sum_{h=1}^j v_h .
+\]
+Specify the masses by $b_i(t)=a_i(t)P'(r_i)$, taking
+\[
+ b_i(t)=
+ \begin{cases}
+ 1+\displaystyle\sum_{j=1}^d t^{c_j}(z-r_i)^j,&i\notin U,\\[2pt]
+ 1-\displaystyle\sum_{j=1}^d t^{e_j}(z-r_i)^j,&i\in U .
+ \end{cases}
+\]
+Since $v_1=0$ and $z-r_i>1$ for $i\in U$, the constant terms of
+$b_i$ have the sign of $P'(r_i)$. Dividing gives nonnegative rational
+coefficients, with strictly positive constant terms. A common positive
+integer multiplier clears denominators without changing any bonus.
+
+For the complement $C$ of $S$, cancellation of the retained factors gives
+\[
+ M_j(S,t)=\sum_{i\in C}\frac{b_i(t)r_i^j}{p_C'(r_i)}.
+\]
+We first claim that $g_S=0$ whenever $C$ meets both $U$ and $V$.
+By interpolation the constant part $1$ contributes zero to $M_0$.
+It remains to show that the sum of $(z-r_i)/p_C'(r_i)$ over $C\cap U$
+is nonzero. For $|C|=2$ there is just one nonzero summand in this class.
+For $|C|\ge3$, the sum over all of $C$ vanishes by interpolation,
+and the term at $z$, if present, is zero. It suffices to use the class
+$U$ or $V$ omitting the smallest site of $C$.
+
+To justify this last step, write the sites of $C$ in ascending order
+$x_1,\ldots,x_s$. For $2\le h<s$ one has
+\[
+ \frac{|p_C'(x_h)|}{|p_C'(x_{h+1})|}
+ =\prod_{i<h}\frac{x_h-x_i}{x_{h+1}-x_i}
+   \prod_{i>h+1}\frac{x_i-x_h}{x_i-x_{h+1}}
+ \le 5^{1-h}\prod_{r\ge1}(1-5^{-r})^{-1}
+ \le \frac4{15}.
+\]
+The infinite product before inversion is at least
+$1-\sum_{r\ge1}5^{-r}=3/4$. The factor $z-x_h$ is nonincreasing.
+Hence in the chosen class the first term in absolute value exceeds
+the sum of all following absolute values. This proves the claim.
+
+\subsection{From complementary moments to alternating optima}
+
+If $S\supseteq U$ and $q=n-|S|-1$, we have $0\le q\le d$ and
+\[
+ g_S=G_U(q):=\min_{0\le j\le q}\{c_j+(q-j)\lambda\}
+       =\sum_{j=1}^q\min(u_j,\lambda),\qquad c_0=0 .
+\]
+Indeed the functional $H\mapsto\sum_{i\in C} H(r_i)/p_C'(r_i)$
+annihilates degrees below $q$ and extracts the leading coefficient
+at degree $q$. Each degree $j\le q$ of $b_i$ first contributes at
+moment $q-j$, and all higher degrees have intercept at least $c_q$.
+The increments are nondecreasing, giving the sum formula.
+For $S\supseteq V$ we similarly obtain
+$G_V(q)=\sum_{j=1}^q\min(v_j,\lambda)$.
+Here $e_0=e_1=0$ and the constant part of $b_i$ is linear in $r_i$
+on $C$, including at $r_i=z$. For $q\ge1$ this polynomial first
+contributes at moment $q-1$. For $q=0$ both bonuses vanish.
+
+Every budget below $d$ has zero maximum bonus. At larger proper
+budgets the maximum is $\max(G_U(q),G_V(q))$. Thus each list beginning
+with $U$ has loss $-\min_{0\le q\le d}\Delta_q$, and one beginning
+with $V$ has loss $\max_{0\le q\le d}\Delta_q$, where
+\[
+ \Delta_q=G_U(q)-G_V(q)
+ =\sum_{i=1}^q(-1)^{i+1}
+ \big[\min(i^2,\lambda)-\min((i-1)^2,\lambda)\big].
+\]
+For $(j-1)^2\le\lambda\le j^2$, $1\le j\le d$, direct summation gives
+\[
+ \Delta_q=
+ \begin{cases}
+  (-1)^{q+1}q,& q<j,\\
+  (-1)^{j+1}(\lambda-j(j-1)),& q\ge j .
+ \end{cases}
+\]
+Previous partial sums have largest magnitude $j-1$ with sign
+$(-1)^j$ for $j\ge2$. The last value first matches that magnitude
+with the opposite sign at $\lambda=j^2-1$. The larger absolute
+extremum therefore changes sides exactly there. The first interval
+selects $U$, and all values stabilize at $\lambda=d^2$.
+
+Every other first $d$-set loses $m_d$ at that budget. For $j=1$ this
+is positive while the optimum is zero. For $j\ge2$ the better list
+loses at most $j-1$, whereas $m_d\ge(j-1)^2$ from the $j$th increment
+alone, with an additional positive first increment in $G_U(d)$.
+The same strict exclusion holds after stabilization. This proves
+Theorem~\ref{thm:changes}.
+
+\subsection{How many different lists are needed?}
+
+\begin{theorem}[Distinct optimal families]\label{thm:terminal}
+For $g\ge2$ and $n\ge g(g+3)/2+1$, there are positive integer sites
+and masses with nonnegative integer coefficients and positive constant
+terms, of degree $3^{g-2}$, such that exactly $g$ lists are needed to
+attain optimality across all scales. In particular the worst-case
+minimum number of lists is $\Omega(\sqrt n)$ with unrestricted degree.
+\end{theorem}
+
+\begin{proof}
+Again take $r_i=5^{i-1}$. Put $h_j=g+1-j$ for $1\le j\le g$
+and take disjoint groups $C_j$ of size $h_j+1$, each consisting of
+indices of just one parity. Indeed, place sizes $g+1,g,\ldots,2$
+successively in the lighter of two bins. The imbalance after each
+placement is at most the size just placed, by induction. The final
+imbalance is at most two, so the larger and smaller bins fit into
+the larger and smaller parity classes respectively, given the one
+extra site. Make any remaining sites separate singleton groups.
+
+Let $D_0=0$, $D_j=3^{j-1}$ for $1\le j<g$ and $D_g=\infty$.
+Set $T=\prod_{i<k}(r_k-r_i)$, $B=2nT+1$. Use the masses
+\[
+ a_i(t)=\frac{T}{|P'(r_i)|}\big(B^{j-1}+t^{D_j} r_i^n\big),
+ \qquad i\in C_j ,
+\]
+omitting the perturbation for $j=g$ and for the extra groups $j>g$.
+For a complement $C$ meeting multiple groups the constant term of
+$M_0$ is nonzero. Its coefficients in powers of $B$ are integers of
+magnitude at most $nT$, since the contributions per site are
+$\pm T/p_C'(r_i)$. In any group present but omitting the smallest
+site, the first such term dominates all the others by the geometric
+estimate above. Thus some coefficient is nonzero, and the highest
+nonzero power dominates all lower ones.
+
+If $C\subseteq C_j$ and $q=|C|-1\ge1$, then
+$g_S=\min(q\lambda,D_j)$. The signs of $P'(r_i)$ are constant on this
+group and the divided difference of order $q$ annihilates monomials
+of degree below $q$. It gives one on $X^q$ and is strictly positive
+on $X^n$ by the mean value theorem for divided differences.
+Singleton complements have zero bonus. Thus the maximum bonus at
+$q=h_j$ is $F_j=\min(h_j\lambda,D_j)$, since a larger group has
+a smaller degree threshold. At all other $q$ the maximum is zero.
+
+Let family $j$ consist of the lists ending with precisely the set $C_j$
+in any order. These families are pairwise disjoint. Larger complements
+of such a list are mixed, and smaller ones are contained in $C_j$.
+Its loss is therefore
+\[
+ R_j=\max\big(\{0\}\cup\{F_i:i<j\}\cup\{F_i-D_j:i>j\}\big).
+\]
+Set $b_0=0$, $b_g=\infty$, and $b_j=2D_j/h_{j+1}$ for $1\le j<g$.
+For $b_{j-1}<\lambda<b_j$ we have $F_i=D_i$ for $i<j$,
+$F_j>2D_{j-1}$ and $F_i<2D_j$ for $i>j$. Hence $R_j<F_j$,
+using $F_i<F_j$ for $i>j$ whenever $F_j<D_j$.
+
+A list outside family $j$ has at $q=h_j$ either a mixed complement,
+losing $F_j$, or a subset of an earlier group. In the latter case
+all subsequent bonuses are at most $D_{j-1}$, so its loss is at least
+$\max_{i\ge j} F_i-D_{j-1}>R_j$. This proves that exactly family $j$
+is optimal on this interval. At each cut both adjacent families are
+optimal by continuity. One representative of each family suffices,
+and no smaller collection works.
+\end{proof}
+
+\paragraph{Exact checks and open bounds.}
+The program \texttt{changes\_check.py} checks all proper nonempty
+subsets for $d=2,\ldots,7$ and $g=2,3,4$, computes optimal losses
+by a bottleneck recurrence and counts feasible permutations at the
+optimal threshold. The table \texttt{changes.csv} includes the cuts
+and intermediate scales. The sharp maximal switch count and the sharp
+growth rate of the number of distinct required lists remain open.

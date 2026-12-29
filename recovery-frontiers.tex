@@ -1,0 +1,119 @@
+\def\runningtitle{Rational recovery and arithmetic sampling}
+\def\longtitle{Optimal sampling, singular chains and recovery frontiers}
+\input{layout}
+\begin{document}\color{ink}
+\front{MATHEMATICAL INVESTIGATIONS\quad / \quad SECOND SERIES}{Optimal sampling, singular chains\\and recovery frontiers}
+
+{\small\textbf{\sffamily\color{sea}Abstract.}
+We present six investigations on optimal sampling, singular rational
+chains, nested approximation and the preservation of decisions.
+For noisy arithmetic sampling, an explicit deletion rule attains the
+exact minimax error, and a directional analysis describes recovery
+when the channels disagree. We classify the singular locus of a
+depth-three family of rational difference chains. For nested rational
+approximation, we construct instances in which optimal orderings
+change repeatedly and determine the sharp worst nesting exponent
+when refits may use any nonnegative residues. Finally, we characterize
+the rational networks that preserve a classifier's decisions and
+determine an exact precision threshold on a specified grid.\par}
+\medskip
+{\color{rulecol}\hrule height 0.8pt}
+\medskip
+
+This volume contains six investigations. Sections~\ref{sec:multiple}
+and~\ref{sec:mismatch} extend the study of arithmetic sampling in
+\cite{arithmetic}. Section~\ref{sec:resonance} concerns the ordered
+rational difference chains studied in \cite{ordered}.
+Sections~\ref{sec:changes} and~\ref{sec:positivefit} continue the
+analysis of nested rational approximation in \cite{nested}, and
+Section~\ref{sec:sharing} relates to decision boundaries under linear
+compression \cite{decisions}. Each section states its own assumptions.
+
+\paragraph{Companion temporal limit theorem.}
+For a fixed continued-fraction digit $m\ge1$ and a growing time
+horizon, the temporal central limit theorem for paired reciprocal
+Sudler products is proved in the companion preprint
+\emph{A temporal central limit theorem for paired reciprocal Sudler
+products}~\cite{paired}, DOI~\doi{10.5281/zenodo.25769393}.
+That theorem establishes a linear drift and a positive variance rate,
+together with a quantitative normal limit. It is complementary to the
+sampling results here and is not reproduced in this volume.
+
+\smallskip
+\begingroup\small
+\entry{01}{sec:multiple}{\textbf{Multiple extra readings.} An explicit rule chooses which member of each pair to omit while retaining the exact minimax error.}
+\entry{02}{sec:resonance}{\textbf{Depth-three classification.} Smooth branches, two crossing branches and an isolated reduced zero occur within one family.}
+\entry{03}{sec:mismatch}{\textbf{Directional recovery.} A formula for every coefficient direction and matching bounds when two nuisance functions differ.}
+\entry{04}{sec:changes}{\textbf{Optimal orderings.} Constructions force linearly many changes or a growing number of distinct lists. Their maxima remain open.}
+\entry{05}{sec:positivefit}{\textbf{Nonnegative residues.} The worst nesting exponent returns to $\lfloor(n-1)/3\rfloor$ when the refit may give up exactness.}
+\entry{06}{sec:sharing}{\textbf{Rational networks.} Winner preservation forces identical parameters in three branches. A specified grid has an exact precision threshold.}
+\endgroup
+{\color{rulecol}\hrule height 0.8pt}
+
+\begin{center}
+\includegraphics[width=\linewidth]{overview.pdf}
+\captionof{figure}{Left, certified ratios for $m=338$ relative to 678 noisy readings (Section~\ref{sec:multiple}). The line joins the tested points. Right, numerical directional gains divided by their leading asymptotic values at $a=1$, for four coefficient directions (Section~\ref{sec:mismatch}). These directional values are computed with numerical linear programs.}
+\label{fig:overview}
+\end{center}
+
+\input{multiple}
+\clearpage\input{resonance}
+\clearpage\input{mismatch}
+\clearpage\input{changes}
+\clearpage\input{positivefit}
+\clearpage\input{sharing}
+\clearpage
+\section*{Limitations and open questions}
+
+\paragraph{Sampling.}
+The critical pair at $3h=a$ requires separate treatment for the first
+and later convergents. The finite completion test certifies the listed
+masks. A failure of that test for one mask does not preclude an optimal
+interpolant using another mask. The large-redundancy regime in which
+$a$ is comparable with $m$ is an open target for an exact selection
+theorem. The coefficient directions in Section~\ref{sec:mismatch} are
+prescribed before the signal is chosen.
+
+\paragraph{Resonance.}
+The classification combines symbolic elimination in the two
+orientations with tests of the original derivatives. The result fixes
+$s=1/3$ and assumes that the other listed frequencies remain separated.
+Extending the classification to variable $s$ requires revisiting the
+polynomial exclusions.
+
+\paragraph{Scope.}
+The two switching constructions provide lower bounds for different
+extremal questions. The positive-residue result lets individual
+prefixes use zero weights. The network threshold concerns the given
+grid, exact order of operations and rounding convention.
+
+\paragraph{Computational evidence.}
+The finite tests have different levels of rigor, as stated in each
+section. The interval computations use Arb \cite{arb}.
+
+\subsection*{Relationship to preceding work}
+This volume builds on the preprints on nested rational approximation
+\cite{nested}, arithmetic sampling \cite{arithmetic}, ordered rational
+difference chains \cite{ordered} and decision boundaries under linear
+compression \cite{decisions}, as well as the unpublished notes
+\cite{notes}. The pole moment comparison is recalled in
+Section~\ref{sec:mismatch}. The fixed-$m$ temporal central limit theorem
+is given separately in \cite{paired}.
+
+\paragraph{Availability.}
+The manuscript source, figures, verification programs and reference data
+are available at
+\url{https://github.com/gabrielguimaraessani/recovery-frontiers}.
+
+\paragraph{AI assistance.}
+Generative AI assisted with mathematical derivations, exposition,
+code generation and checks.
+
+\paragraph{License.}
+Copyright \copyright{} 2026 Gabriel Magalh\~aes Nunes Guimar\~aes.
+This work is licensed under the Creative Commons Attribution 4.0
+International License
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}).
+
+\input{references}
+\end{document}

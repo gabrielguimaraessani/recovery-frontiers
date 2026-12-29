@@ -1,0 +1,45 @@
+name: Reproduce manuscript
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+          python3 -m pip install -r requirements.txt
+      - name: Verify distributed checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Regenerate data and figures and compile manuscript
+        run: python3 reproduce.py --pdf
+      - name: Verify manuscript PDF
+        run: |
+          set -euo pipefail
+          pdfinfo recovery-frontiers.pdf
+          pdfinfo build/recovery-frontiers.pdf
+          for f in recovery-frontiers.pdf build/recovery-frontiers.pdf; do
+            pdfinfo "$f" | grep -Eq '^Title:[[:space:]]+Optimal sampling, singular chains and recovery frontiers$'
+            pdfinfo "$f" | grep -Eq '^Author:[[:space:]]+Gabriel Magalhães Nunes Guimarães$'
+          done
+      - name: Recheck distributed checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Retain the rebuilt results
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-frontiers
+          path: build/*.pdf
+          if-no-files-found: error
